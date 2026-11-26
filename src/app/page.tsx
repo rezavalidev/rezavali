@@ -1,21 +1,19 @@
-import About from "@/components/home/About"
-import Footer from "@/components/home/Footer"
-import Hero from "@/components/home/Hero"
-import Navbar from "@/components/home/Navbar"
-import Projects from "@/components/home/Projects"
-import Services from "@/components/home/Services"
+import AboutSection from '@/components/home/AboutSection'
+import HeroSection from '@/components/home/HeroSection'
+import ProjectsSection from '@/components/home/ProjectsSection'
+import ReviewSection from '@/components/home/ReviewSection'
+import ServicesSection from '@/components/home/ServicesSection'
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      <div className="mx-auto max-w-5xl px-6 pb-20 pt-8 md:px-8">
-        <Navbar />
-        <Hero />
-        <Services />
-        <Projects />
-        <About />
-        <Footer />
-      </div>
-    </main>
+    <div className="bg-light-surface font-body text-light-on-surface min-h-screen antialiased">
+      <main id="top" className="flex-1">
+        <HeroSection />
+        <ProjectsSection />
+        <ReviewSection />
+        <ServicesSection />
+        <AboutSection />
+      </main>
+    </div>
   )
 }

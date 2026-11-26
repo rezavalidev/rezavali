@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="rvLogoGrad" x1="0" y1="0" x2="36" y2="36">
+      <stop offset="0%" stop-color="#00537E" />
+      <stop offset="100%" stop-color="#229ED9" />
+    </linearGradient>
+  </defs>
+  <rect width="36" height="36" rx="10" fill="url(#rvLogoGrad)" />
+  <path d="M26.2 10.4 8.9 17.1c-1.2.5-1.2 1.2-.2 1.5l4.4 1.4 10.3-6.5c.5-.3.9-.1.5.2l-8.3 7.5-.3 4.6c.4 0 .6-.2.9-.5l2.2-2.1 4.5 3.3c.8.5 1.4.2 1.6-.8l2.9-13.8c.3-1.2-.5-1.8-1.2-1.5Z" fill="#fff" />
+</svg>
