@@ -29,7 +29,7 @@ const projects = [
     badge: 'Delivered',
     title: 'Morteza Khorsandi',
     description: 'Bilingual EN/FA woodturning portfolio with Payload CMS.',
-    href: 'mailto:rezavalidev@proton.me?subject=Morteza%20Khorsandi%20case%20study',
+    href: '/projects/mortezakhorsandi',
     format: 'Portfolio Site',
     image: '/images/morteza-khorsandi.webp',
     imageAlt: 'Morteza Khorsandi woodturning portfolio displayed on a laptop',
