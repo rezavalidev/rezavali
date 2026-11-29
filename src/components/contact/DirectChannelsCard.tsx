@@ -58,7 +58,7 @@ export default function DirectChannelsCard() {
               GitHub
             </span>
           </span>
-          <span className="text-light-primary font-mono text-xs">
+          <span className="text-light-primary min-w-0 break-all text-right font-mono text-xs">
             github.com/rezavalidev
           </span>
         </a>

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
@@ -9,17 +9,21 @@ import TelegramLogo from '../home/TelegramLogo'
 const navLinks = [
   { href: '#projects', label: 'Projects' },
   { href: '#review', label: 'Review' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#about', label: 'About' },
+  { href: '#services', label: 'Services' },
+  { href: 'about', label: 'About' },
+  { href: 'contact', label: 'Contact' },
 ]
 
 export default function SiteHeader() {
   const pathname = usePathname()
   const [activeSection, setActiveSection] = useState<string | null>(null)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const mobileMenuRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const sectionIds = navLinks.map(({ href }) => href.slice(1))
+    const sectionIds = navLinks.flatMap(({ href }) =>
+      href.startsWith('#') ? [href.slice(1)] : [],
+    )
     const sections = sectionIds
       .map((id) => document.getElementById(id))
       .filter((section): section is HTMLElement => section !== null)
@@ -53,7 +57,30 @@ export default function SiteHeader() {
       window.removeEventListener('scroll', updateFromScroll)
       window.removeEventListener('hashchange', updateFromHash)
     }
-  }, [])
+  }, [pathname])
+
+  useEffect(() => {
+    if (!isMenuOpen) return
+
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      if (
+        event.target instanceof Node &&
+        !mobileMenuRef.current?.contains(event.target)
+      ) {
+        setIsMenuOpen(false)
+      }
+    }
+
+    document.addEventListener('pointerdown', closeOnOutsidePointer)
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutsidePointer)
+    }
+  }, [isMenuOpen])
+
+  const isLinkActive = (href: string) =>
+    href.startsWith('#')
+      ? activeSection === href.slice(1)
+      : pathname === `/${href}`
 
   return (
     <header className="border-light-outline-variant bg-light-surface-container-lowest sticky top-0 z-30 border-b">
@@ -74,7 +101,7 @@ export default function SiteHeader() {
           className="hidden items-center gap-8 md:flex"
         >
           {navLinks.map(({ href, label }) => {
-            const isActive = activeSection === href.slice(1)
+            const isActive = isLinkActive(href)
 
             return (
               <a
@@ -91,17 +118,6 @@ export default function SiteHeader() {
               </a>
             )
           })}
-          <Link
-            href="/contact"
-            aria-current={pathname === '/contact' ? 'page' : undefined}
-            className={`border-b-2 py-1 text-sm font-semibold transition-colors ${
-              pathname === '/contact'
-                ? 'border-light-primary text-light-primary'
-                : 'text-light-on-surface-variant hover:text-light-primary border-transparent'
-            }`}
-          >
-            Contact
-          </Link>
         </nav>
         <Link
           href="/contact"
@@ -110,60 +126,51 @@ export default function SiteHeader() {
           <span aria-hidden="true">➤</span>
           <span>Let&apos;s Talk</span>
         </Link>
-        <button
-          type="button"
-          aria-label={
-            isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'
-          }
-          aria-expanded={isMenuOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setIsMenuOpen((open) => !open)}
-          className="text-light-on-surface-variant hover:text-light-primary inline-flex size-10 items-center justify-center rounded-full transition-colors md:hidden"
-        >
-          {isMenuOpen ? (
-            <X aria-hidden="true" size={22} />
-          ) : (
-            <Menu aria-hidden="true" size={22} />
-          )}
-        </button>
-        <nav
-          id="mobile-navigation"
-          aria-label="Mobile primary navigation"
-          className={`border-light-outline-variant bg-light-surface-container-lowest divide-light-outline-variant/50 absolute top-full right-6 left-auto z-40 w-[calc(100vw-3rem)] max-w-sm flex-col divide-y rounded-xl border p-3 shadow-lg lg:hidden ${
-            isMenuOpen ? 'flex' : 'hidden'
-          }`}
-        >
-          {navLinks.map(({ href, label }) => {
-            const isActive = activeSection === href.slice(1)
-
-            return (
-              <a
-                key={href}
-                href={`/${href}`}
-                aria-current={isActive ? 'location' : undefined}
-                onClick={() => setIsMenuOpen(false)}
-                className={`rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${
-                  isActive
-                    ? 'bg-light-surface-container text-light-primary'
-                    : 'text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary'
-                }`}
-              >
-                {label}
-              </a>
-            )
-          })}
-          <Link
-            href="/contact"
-            onClick={() => setIsMenuOpen(false)}
-            className={`rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${
-              pathname === '/contact'
-                ? 'bg-light-surface-container text-light-primary'
-                : 'text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary'
+        <div ref={mobileMenuRef} className="contents">
+          <button
+            type="button"
+            aria-label={
+              isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'
+            }
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setIsMenuOpen((open) => !open)}
+            className="text-light-on-surface-variant hover:text-light-primary inline-flex size-10 items-center justify-center rounded-full transition-colors md:hidden"
+          >
+            {isMenuOpen ? (
+              <X aria-hidden="true" size={22} />
+            ) : (
+              <Menu aria-hidden="true" size={22} />
+            )}
+          </button>
+          <nav
+            id="mobile-navigation"
+            aria-label="Mobile primary navigation"
+            className={`border-light-outline-variant bg-light-surface-container-lowest divide-light-outline-variant/50 absolute top-full right-6 left-auto z-40 w-[calc(100vw-3rem)] max-w-sm flex-col divide-y rounded-xl border p-3 shadow-lg lg:hidden ${
+              isMenuOpen ? 'flex' : 'hidden'
             }`}
           >
-            Contact
-          </Link>
-        </nav>
+            {navLinks.map(({ href, label }) => {
+              const isActive = isLinkActive(href)
+
+              return (
+                <a
+                  key={href}
+                  href={`/${href}`}
+                  aria-current={isActive ? 'location' : undefined}
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${
+                    isActive
+                      ? 'bg-light-surface-container text-light-primary'
+                      : 'text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary'
+                  }`}
+                >
+                  {label}
+                </a>
+              )
+            })}
+          </nav>
+        </div>
       </div>
     </header>
   )
