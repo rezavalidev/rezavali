@@ -1,17 +1,10 @@
-import { ArrowLeft } from 'lucide-react'
-import Link from 'next/link'
+import BackLink from '@/components/common/BackLink'
 
 export default function ContactHeroSection() {
   return (
     <section className="border-b border-light-outline-variant bg-gradient-to-br from-light-surface via-light-surface-container-low to-light-surface-container-highest py-10">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6">
-        <Link
-          href="/"
-          className="text-light-primary inline-flex self-start items-center gap-1 text-sm font-semibold hover:underline"
-        >
-          <ArrowLeft className="size-4" aria-hidden="true" />
-          Back to Home
-        </Link>
+        <BackLink href="/" label="Back to Home" />
         <div className="flex flex-wrap items-center gap-2">
           <span className="bg-success-container text-on-success-container inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold">
             <span

@@ -1,18 +1,13 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, Send, UserRound } from 'lucide-react'
+import { ArrowRight, Send, UserRound } from 'lucide-react'
+import BackLink from '@/components/common/BackLink'
 
 export default function AboutHeroSection() {
   return (
     <section className="border-b border-light-outline-variant bg-gradient-to-br from-light-surface via-light-surface-container-low to-light-surface-container-highest">
       <div className="mx-auto max-w-6xl px-6 py-10 lg:py-16">
-        <Link
-          href="/"
-          className="text-light-primary mb-8 inline-flex items-center gap-1 text-sm font-semibold hover:underline"
-        >
-          <ArrowLeft className="size-4" aria-hidden="true" />
-          Back to Home
-        </Link>
+        <BackLink href="/" label="Back to Home" className="mb-8" />
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-8">
           <div className="flex flex-col items-start gap-6 lg:col-span-7">
             <span className="border-light-outline-variant bg-light-surface-container-lowest text-light-primary inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold">
