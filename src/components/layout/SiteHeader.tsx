@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
+import { usePathname } from 'next/navigation'
+import Link from 'next/link'
 import TelegramLogo from '../home/TelegramLogo'
 
 const navLinks = [
@@ -12,6 +14,7 @@ const navLinks = [
 ]
 
 export default function SiteHeader() {
+  const pathname = usePathname()
   const [activeSection, setActiveSection] = useState<string | null>(null)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
@@ -55,8 +58,8 @@ export default function SiteHeader() {
   return (
     <header className="border-light-outline-variant bg-light-surface-container-lowest sticky top-0 z-30 border-b">
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-6">
-        <a
-          href="#top"
+        <Link
+          href="/"
           aria-label="Reza Vali home"
           className="group flex shrink-0 items-center gap-2 transition-opacity hover:opacity-80"
         >
@@ -65,7 +68,7 @@ export default function SiteHeader() {
             <span className="text-light-on-surface">Reza</span>
             <span className="text-light-primary"> Vali</span>
           </span>
-        </a>
+        </Link>
         <nav
           aria-label="Primary navigation"
           className="hidden items-center gap-8 md:flex"
@@ -76,7 +79,7 @@ export default function SiteHeader() {
             return (
               <a
                 key={href}
-                href={href}
+                href={`/${href}`}
                 aria-current={isActive ? 'location' : undefined}
                 className={`border-b-2 py-1 text-sm font-semibold transition-colors ${
                   isActive
@@ -88,20 +91,25 @@ export default function SiteHeader() {
               </a>
             )
           })}
-          <a
-            href="mailto:rezavalidev@proton.me"
-            className="text-light-on-surface-variant hover:text-light-primary text-sm font-semibold transition-colors"
+          <Link
+            href="/contact"
+            aria-current={pathname === '/contact' ? 'page' : undefined}
+            className={`border-b-2 py-1 text-sm font-semibold transition-colors ${
+              pathname === '/contact'
+                ? 'border-light-primary text-light-primary'
+                : 'text-light-on-surface-variant hover:text-light-primary border-transparent'
+            }`}
           >
             Contact
-          </a>
+          </Link>
         </nav>
-        <a
-          href="mailto:rezavalidev@proton.me"
+        <Link
+          href="/contact"
           className="from-light-inverse-surface via-light-primary to-light-primary-container hidden shrink-0 items-center justify-center gap-1 rounded-full bg-gradient-to-r px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-95 lg:inline-flex"
         >
           <span aria-hidden="true">➤</span>
           <span>Let&apos;s Talk</span>
-        </a>
+        </Link>
         <button
           type="button"
           aria-label={
@@ -131,7 +139,7 @@ export default function SiteHeader() {
             return (
               <a
                 key={href}
-                href={href}
+                href={`/${href}`}
                 aria-current={isActive ? 'location' : undefined}
                 onClick={() => setIsMenuOpen(false)}
                 className={`rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${
@@ -144,13 +152,17 @@ export default function SiteHeader() {
               </a>
             )
           })}
-          <a
-            href="mailto:rezavalidev@proton.me"
+          <Link
+            href="/contact"
             onClick={() => setIsMenuOpen(false)}
-            className="text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors"
+            className={`rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${
+              pathname === '/contact'
+                ? 'bg-light-surface-container text-light-primary'
+                : 'text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary'
+            }`}
           >
             Contact
-          </a>
+          </Link>
         </nav>
       </div>
     </header>
