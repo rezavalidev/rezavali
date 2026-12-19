@@ -31,7 +31,7 @@ export default function HeroSection() {
                 <ButtonArrow />
               </a>
               <a
-                href="mailto:rezavalidev@proton.me"
+                href="/contact"
                 className="border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low inline-flex items-center justify-center gap-2 rounded-full border bg-white px-6 py-3 text-sm font-semibold transition-colors"
               >
                 <span>Start a Project</span>

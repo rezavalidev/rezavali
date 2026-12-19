@@ -34,7 +34,7 @@ export default function MortezaKhorsandiProjectPage() {
           description="A custom bilingual portfolio website for contemporary woodturning artist Morteza Khorsandi. Designed with an editorial Gallery, Process showcase, and Journal (blog posts, YouTube videos, and events), backed by Payload CMS so he can publish and edit everything independently."
           highlights={<ProjectHighlights items={highlights} />}
           technologies={<ProjectTechnologyTags items={technologies} />}
-          ctaHref="https://mortezakhorsandi.vercel.app/"
+          ctaHref="https://mortezakhorsandi.com/"
           ctaLabel="View the Live Site"
         >
           <div className="flex w-full flex-col items-center gap-2">
@@ -61,7 +61,7 @@ export default function MortezaKhorsandiProjectPage() {
           clientName="Morteza Khorsandi"
           clientRole="Contemporary Woodturning Artist"
           initials="MK"
-          avatarSrc="/images/morteza-khorsandi.webp"
+          avatarSrc="/images/morteza-khorsandi.jpg"
         />
 
         <ProjectCallout
